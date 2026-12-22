@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<title>Mała sobota: ćwiczenia</title>
+<meta name="claude:search" content="Interaktywna lekcja polskiego dla obcokrajowców (B1+/B2) o szwedzkim zwyczaju lillördag. Uczeń zapala okna domków, łączy wyrażenia, wpisuje słowa, słucha nagrania, układa zdania z kafelków, szuka błędów w komentarzach i losuje role do scenki. Interactive Polish worksheet, language exercises, quiz.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;700&family=Figtree:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#24131a);--ink:light-dark(#2b1216,#fbeeea);--sky:light-dark(#f8cdc4,#4a2238);--red:light-dark(#96281b,#b5402f);--soft:light-dark(#fdeae5,#371c27);--line:light-dark(#d9a79d,#7d4a55);--link:light-dark(#96281b,#ffb3a3);--ok:light-dark(#1d6b45,#8fe0b4);--okb:light-dark(#dcf3e5,#1c4030);--sun:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,system-ui,sans-serif;line-height:1.08;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(36px,7vw,52px)}h2{font-size:clamp(28px,5vw,38px)}h3{font-size:21px;margin-top:1.8em}
+p{max-width:66ch;margin:0 0 1em}
+section{padding:clamp(32px,6vw,64px) max(16px,calc((100vw - 960px)/2))}section.s{background:var(--soft)}
+button,.file{font:500 16px/1.3 Figtree,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer;text-align:left}
+button:hover{border-color:var(--red)}button:disabled{cursor:default;opacity:1}
+button.go{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#2b1216}
+.ok,button.ok{background:var(--okb);border-color:var(--ok)}.bad,button.bad{border-color:var(--red);border-style:dashed}
+input,textarea{font:16px/1.4 Figtree,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:44px}
+textarea{min-height:84px;resize:vertical}label{display:block;font-weight:500;margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.msg{min-height:1.6em;margin:10px 0 0;font-weight:500}.item{padding:14px 0;border-top:1px solid var(--line)}.item p{margin-bottom:8px}
+@media(max-width:560px){.wide{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:var(--sky);padding:clamp(28px,5vw,56px) max(16px,calc((100vw - 960px)/2)) 0;overflow:hidden}
+#week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(2px,1vw,10px);align-items:end;margin:24px -50vw 0;padding:0 50vw;background:linear-gradient(#fff,#fff) bottom/100% 46px no-repeat}
+#week button{background:none;border:0;padding:0;border-radius:8px 8px 0 0;text-align:center}
+#week svg{display:block;width:100%}#week span{display:block;background:#fff;color:#2b1216;font-weight:700;padding:12px 0 14px;margin:0 -10px}
+#week .w{fill:#4d120b}#week [aria-pressed=true] .w{fill:var(--sun)}
+.snow{background:#fff;color:#2b1216;margin:0 -50vw;padding:4px 50vw 20px}.snow p{margin:0;font-weight:500}
+</style>
+<header>
+<h1>Mała sobota</h1>
+<p>W które dni robisz coś tylko dla przyjemności? Zapal światło w tych domkach i opowiedz dlaczego.</p>
+<div id="week"></div>
+<div class="snow"><p id="weekmsg" aria-live="polite"></p></div>
+</header>
+
+<section>
+<h2>Rozgrzewka</h2>
+<p>Dokończ zdania. Potem zgadnij: w Szwecji istnieje „mała sobota”. Co to może być?</p>
+<div class="two wide">
+<label>Poniedziałek jest jak…<input id="t-pn"></label>
+<label>Środa jest jak…<input id="t-sr"></label>
+<label>Piątek jest jak…<input id="t-pt"></label>
+<label>„Mała sobota” to chyba…<input id="t-def"></label>
+</div>
+</section>
+
+<section class="s">
+<h2>Słownictwo</h2>
+<h3 style="margin-top:0">Połącz w pary</h3>
+<p>Kliknij wyrażenie, a potem jego definicję.</p>
+<div class="two" id="match"></div><p class="msg" id="matchmsg" aria-live="polite"></p>
+<h3>Wpisz brakujące słowo</h3>
+<p>Użyj w dobrej formie: <b>odkładać, zlewać się, natłok, pozwolić, wyczekiwać, przywędrować</b>.</p>
+<div id="gaps"></div>
+<div class="row"><button class="go" id="gapcheck">Sprawdź</button><button id="gapshow">Pokaż odpowiedzi</button></div><p class="msg" id="gapmsg" aria-live="polite"></p>
+</section>
+
+<section>
+<h2>Słuchanie</h2>
+<p>Wybierz plik z nagraniem ze swojego urządzenia. Plik nigdzie się nie wysyła, więc po odświeżeniu strony trzeba go wybrać ponownie.</p>
+<label for="file">Nagranie audio</label><input type="file" id="file" accept="audio/*,video/mp4,.m4a,.mp3,.wav">
+<div id="player" hidden style="margin-top:14px"><audio id="au" controls style="width:100%"></audio>
+<div class="row"><button id="back">Cofnij 5 sekund</button><button id="slow" aria-pressed="false">Wolniej (0,75×)</button></div></div>
+<p class="msg" id="aumsg" aria-live="polite"></p>
+<h3>Fragment pierwszy: prawda czy fałsz?</h3>
+<div id="tf"></div>
+<h3>Fragment drugi: trzy korzyści</h3>
+<p>Zanotuj po kilka słów, a potem porównaj z odpowiedzią.</p>
+<div id="ben"></div>
+<h3>„Muszę” czy „chcę”?</h3>
+<div class="two wide"><label>W tym tygodniu muszę…<textarea id="t-musze"></textarea></label><label>W tym tygodniu chcę…<textarea id="t-chce"></textarea></label></div>
+<p>Która lista była trudniejsza?</p>
+</section>
+
+<section class="s">
+<h2>Nadzieje i czekanie</h2>
+<div id="gram" class="two wide"></div>
+<h3>Ułóż zdanie z kafelków</h3>
+<p>Powiedz to samo inaczej. Uwaga: w każdym zdaniu są niepotrzebne kafelki!</p>
+<div id="tiles"></div>
+<h3>A teraz o Tobie</h3>
+<div class="two wide"><label>Oby w nowym roku…<input id="t-oby"></label><label>Byle do…<input id="t-byle"></label></div>
+</section>
+
+<section>
+<h2>Co na to Polacy?</h2>
+<p>To prawdziwe komentarze czytelników pod artykułem, w oryginalnej pisowni. Jaką postawę ma autor?</p>
+<div id="com"></div>
+<h3>Detektyw językowy</h3>
+<p>Polacy też robią błędy. Kliknij trzy słowa, które są napisane źle.</p>
+<div id="det"></div><p class="msg" id="detmsg" aria-live="polite"></p>
+<h3>Powiedz to neutralnie</h3>
+<p>Najpierw powiedz na głos, potem kliknij i sprawdź.</p>
+<div class="row" id="neu"></div>
+<h3>Twój komentarz</h3>
+<label for="t-kom">Napisz 2–3 zdania albo odpowiedz jednej z tych osób.</label><textarea id="t-kom"></textarea>
+</section>
+
+<section class="s">
+<h2>Scenka: „Chodź, jest środa!”</h2>
+<p>Środa, 17:00. Osoba 1 dzwoni i chce wyciągnąć Osobę 2 z domu. Osoba 2 podaje co najmniej trzy wymówki. Potem zamieńcie się rolami.</p>
+<div class="two wide">
+<div><h3>Osoba 1: masz plan</h3><p id="plan" aria-live="polite" style="min-height:3.2em"></p><button class="go" id="planb">Losuj plan</button></div>
+<div><h3>Osoba 2: masz wymówkę</h3><p id="wym" aria-live="polite" style="min-height:3.2em"></p><button class="go" id="wymb">Losuj wymówkę</button></div>
+</div>
+<h3>Użyte wyrażenia</h3><p>Kliknij, kiedy ktoś użyje wyrażenia w rozmowie.</p>
+<div class="row" id="used"></div>
+<h3>Pytanie do dyskusji</h3><p id="dys" aria-live="polite"></p><button id="dysb">Następne pytanie</button>
+</section>
+
+<section>
+<h2>Wyniki i zadanie domowe</h2>
+<ul id="sum" style="padding-left:1.2em"></ul>
+<p><b>W domu:</b> zorganizuj sobie „małą sobotę” i nagraj wiadomość głosową (około minuty). Co zrobiłeś / zrobiłaś, jak się czułeś / czułaś i czy warto to powtórzyć? Użyj czterech wyrażeń z lekcji.</p>
+<div class="row"><button class="go" id="copy">Kopiuj wyniki dla nauczyciela</button><button id="reset">Zacznij od nowa</button></div><p class="msg" id="copymsg" aria-live="polite"></p>
+<textarea id="out" readonly hidden aria-label="Wyniki do skopiowania" style="min-height:200px"></textarea>
+</section>
+
+<script>
+{
+const $=i=>document.getElementById(i),KEY='mala-sobota-1';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fresh=()=>({t:{},week:[5,6],m:[],merr:0,sel:null,gc:0,tf:{},ben:{},b:{},bs:{},berr:0,p:{},perr:0,d:[],derr:0,n:{},u:{},plan:0,wym:0,dys:0});
+let S=fresh();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const put=(id,h)=>{const a=document.activeElement?.id;$(id).innerHTML=h;if(a&&$(id).contains($(a)))$(a).focus()};
+const on=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled){f(b.dataset,b);save();sum()}});
+
+const DAYS=['Pon.','Wt.','Śr.','Czw.','Pt.','Sob.','Niedz.'],FULL=['poniedziałek','wtorek','środa','czwartek','piątek','sobota','niedziela'];
+const H=[92,112,84,120,98,116,88],C=['#96281b','#b5402f','#7d1f14','#a83425','#96281b','#7d1f14','#b5402f'];
+function week(){
+ put('week',DAYS.map((d,i)=>{const h=H[i],y=150-h;return `<button id="w${i}" data-i="${i}" aria-pressed="${S.week.includes(i)}" aria-label="${FULL[i]}"><svg viewBox="0 0 100 150" aria-hidden="true"><path d="M70 ${y-8}V${y-30}H82V${y+10}Z" fill="#5a160d"/><path d="M8 ${y+22}L50 ${y-14}L92 ${y+22}V150H8Z" fill="${C[i]}"/><path d="M50 ${y-14}L92 ${y+22}V150H72V${y+22}Z" fill="#000" opacity=".13"/><path d="M2 ${y+26}L50 ${y-18}L98 ${y+26}L91 ${y+30}L50 ${y-6}L9 ${y+30}Z" fill="#fff"/><rect x="29" y="${y+34}" width="42" height="34" fill="#fff"/><rect class="w" x="33" y="${y+38}" width="16" height="26"/><rect class="w" x="51" y="${y+38}" width="16" height="26"/><path d="M26 ${y+68}h48v5h-48z" fill="#fff"/></svg><span>${d}</span></button>`}).join(''));
+ const n=S.week.length;$('weekmsg').textContent=n===7?'Świeci się cały tydzień. Zazdroszczę!':n===0?'Ciemno! Od którego dnia zaczniesz?':(S.week.includes(2)?'Środa się świeci: masz już swoją małą sobotę. ':'W środę jest ciemno. Może to zmienisz? ')+'Zapalone domki: '+n+' z 7.';
+}
+on('week',d=>{const i=+d.i;S.week=S.week.includes(i)?S.week.filter(x=>x!==i):[...S.week,i];week()});
+
+const PAIR=[['wyczekiwać czegoś','czekać na coś z niecierpliwością'],['przywędrować','przyjść z innego miejsca lub kraju'],['wyrwać się z rutyny','zrobić coś innego niż zwykle'],['zlewać się w jeden','być tak podobne, że nie widać różnicy'],['w natłoku obowiązków','kiedy mamy bardzo dużo do zrobienia'],['odkładać na później','nie robić teraz, tylko kiedyś'],['przyzwolenie','zgoda na coś'],['pozwolić sobie na coś','dać sobie prawo do przyjemności']],ORD=[4,1,6,0,7,3,5,2];
+function match(m){
+ const L=PAIR.map((p,i)=>`<button id="ml${i}" data-l="${i}" ${S.m.includes(i)?'disabled class="ok"':`aria-pressed="${S.sel===i}"`}>${S.m.includes(i)?i+1+'. ':''}${p[0]}</button>`),R=ORD.map(i=>`<button id="mr${i}" data-r="${i}" ${S.m.includes(i)?'disabled class="ok"':''}>${S.m.includes(i)?i+1+'. ':''}${PAIR[i][1]}</button>`);
+ put('match',L.map((l,i)=>l+R[i]).join(''));$('matchmsg').textContent=S.m.length===8?'Wszystkie pary gotowe! Pomyłki: '+S.merr+'.':m||'';
+}
+on('match',d=>{let m='';if(d.l){S.sel=+d.l}else if(S.sel===null)m='Najpierw kliknij wyrażenie po lewej.';else if(S.sel===+d.r){S.m.push(S.sel);S.sel=null;m='Dobrze!'}else{S.merr++;m='To nie ta definicja. Spróbuj jeszcze raz.'}match(m)});
+
+const GAP=[['Nie','tej rozmowy na później. Zadzwoń dzisiaj!','odkładaj'],['Pracuję z domu i wszystkie dni','mi się w jeden.','zlewają'],['W','obowiązków zapomniałam o urodzinach mamy.','natłoku'],['Dostałem premię, więc mogę','sobie na dobrą kolację.','pozwolić'],['Dzieci już od listopada','pierwszego śniegu.','wyczekują'],['Ten zwyczaj','do Polski z Ameryki.','przywędrował']];
+const nrm=s=>(s||'').toLowerCase().replace(/[^\p{L} ]/gu,'').trim(),fold=s=>nrm(s).replace(/ł/g,'l').normalize('NFD').replace(/\p{M}/gu,'');
+$('gaps').innerHTML=GAP.map((g,i)=>`<div class="item"><label for="t-g${i}" style="margin:0">${i+1}. ${g[0]} <input id="t-g${i}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Luka ${i+1}" style="width:9.5em;display:inline-block"> ${g[1]}</label><small id="gf${i}" style="font-size:15px"></small></div>`).join('');
+const gok=()=>GAP.filter((g,i)=>nrm(S.t['t-g'+i])===g[2]).length;
+function gaps(){GAP.forEach((g,i)=>{const v=S.t['t-g'+i],e=$('t-g'+i),k=nrm(v)===g[2];e.className=S.gc&&nrm(v)?k?'ok':'bad':'';$('gf'+i).textContent=!S.gc||k||!nrm(v)?'':fold(v)===fold(g[2])?'Prawie! Sprawdź polskie litery.':'Jeszcze nie. Pomyśl o formie słowa.'});$('gapmsg').textContent=S.gc?'Dobrze: '+gok()+' z 6.':''}
+$('gapcheck').onclick=()=>{S.gc=1;gaps();save();sum()};
+$('gapshow').onclick=()=>{$('gapmsg').textContent='Odpowiedzi: '+GAP.map(g=>g[2]).join(', ')+'.'};
+
+let url;
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;if(url)URL.revokeObjectURL(url);$('au').src=url=URL.createObjectURL(f);$('player').hidden=false;$('aumsg').textContent='Gotowe: '+f.name};
+$('au').onerror=()=>{$('aumsg').textContent='Przeglądarka nie odtwarza tego pliku. Spróbuj MP3.'};
+$('back').onclick=()=>{$('au').currentTime=Math.max(0,$('au').currentTime-5)};
+$('slow').onclick=e=>{const s=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',s);$('au').defaultPlaybackRate=$('au').playbackRate=s?.75:1};
+
+const TF=[['Autorka spędziła środę sama w domu.',0,'Spotkała się z przyjaciółką i jej psem. Jadły sushi.'],['W XIX wieku służący często mieli wolne środy, bo pracowali w weekendy.',1,'Stąd wzięła się „mała sobota”.'],['Francuscy uczniowie mieli wolny dzień, żeby uprawiać sport.',0,'Mogli wtedy chodzić na lekcje religii.'],['W latach 90. młodzi Szwedzi i Norwegowie wychodzili w środę na drinka.',1,'Zwyczaj przeżywał wtedy renesans.'],['Dzisiejsza „mała sobota” to przede wszystkim picie alkoholu.',0,'Chodzi o małą przyjemność: kino, kolację, spacer.']];
+function tf(){put('tf',TF.map((q,i)=>{const a=S.tf[i],done=a!==undefined;return `<div class="item"><p>${i+1}. ${q[0]}</p><div class="row">${[1,0].map(v=>`<button id="tf${i}${v}" data-i="${i}" data-v="${v}" ${done?'disabled':''} class="${done?v===q[1]?'ok':v===a?'bad':'':''}">${v?'Prawda':'Fałsz'}</button>`).join('')}</div>${done?`<p class="msg">${a===q[1]?'Dobrze!':'Niestety nie.'} ${q[2]}</p>`:''}</div>`}).join(''))}
+on('tf',d=>{S.tf[d.i]=+d.v;tf()});
+
+const BEN=[['Po pierwsze…','Mamy na co czekać, a samo czekanie cieszy (przyjemność antycypacyjna).'],['Po drugie…','Przełamujemy monotonię. W tygodniu jest więcej różnorodności.'],['Po trzecie…','Odzyskujemy autonomię: tryb „chcę” zamiast „muszę”.']];
+$('ben').innerHTML=BEN.map((b,i)=>`<div class="item"><label>${b[0]}<input id="t-b${i}"></label><button id="bb${i}" data-i="${i}">Pokaż odpowiedź</button><p class="msg" id="ba${i}" aria-live="polite"></p></div>`).join('');
+const ben=()=>BEN.forEach((b,i)=>$('ba'+i).textContent=S.ben[i]?b[1]:'');
+on('ben',d=>{S.ben[d.i]=!S.ben[d.i];ben()});
+
+$('gram').innerHTML=[['Oby było ciepło! Obyśmy miały czas!','oby + czas przeszły: mam nadzieję, że…','Końcówka łączy się z „oby”: obym, obyś, oby, obyśmy, obyście, oby.'],['Byle do piątku!','byle do + dopełniacz: muszę tylko wytrzymać do…',''],['Szkoda byłoby siedzieć w domu.','szkoda byłoby + bezokolicznik: to byłaby strata',''],['Warto spróbować.','warto + bezokolicznik: to dobry pomysł','']].map(g=>`<div style="border-top:3px solid var(--red);padding-top:10px"><b style="font:600 21px/1.2 Gabarito,sans-serif">${g[0]}</b><p style="margin:6px 0 0">${g[1]}. ${g[2]}</p></div>`).join('');
+
+const TL=[['Mam nadzieję, że jutro nie będzie padać.','padało|oby|będzie|nie|jutro',['oby jutro nie padało','oby nie padało jutro']],['Mam nadzieję, że zdążymy na pociąg.','pociąg|zdążymy|obyśmy|na|zdążyli|zdążyły',['obyśmy zdążyli na pociąg','obyśmy zdążyły na pociąg','obyśmy na pociąg zdążyli','obyśmy na pociąg zdążyły']],['Mam nadzieję, że zdasz ten egzamin.','egzamin|zdasz|zdał|obyś|ten|zdała',['obyś zdał ten egzamin','obyś zdała ten egzamin','obyś ten egzamin zdał','obyś ten egzamin zdała']],['Jestem zmęczona, ale za tydzień mam urlop.','urlop|do|byle|urlopu',['byle do urlopu']],['Nie marnujmy takiego ładnego wieczoru.','wieczór|zmarnować|szkoda|ładny|marnujemy|taki|byłoby',['szkoda byłoby zmarnować taki ładny wieczór','szkoda byłoby taki ładny wieczór zmarnować','szkoda byłoby zmarnować ładny wieczór']],['Planowanie przyjemności to dobry pomysł.','przyjemności|planuję|warto|planować',['warto planować przyjemności','przyjemności warto planować','warto przyjemności planować']]].map(t=>[t[0],t[1].split('|'),t[2]]);
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+function tiles(){put('tiles',TL.map((t,i)=>{const b=S.b[i]||[],st=S.bs[i],ok=st==='ok',s=b.map(k=>t[1][k]).join(' ');return `<div class="item"><p>${i+1}. ${t[0]}</p>${ok?`<p class="ok" style="padding:10px 14px;border-radius:10px;font-weight:700">${cap(s)}${i===5?'.':'!'}</p>`:`<div class="row" style="min-height:62px;border-bottom:2px dashed var(--line);padding-bottom:8px;margin-bottom:10px">${b.map((k,j)=>`<button data-i="${i}" data-out="${j}" aria-label="Usuń ${t[1][k]}" aria-pressed="true">${t[1][k]}</button>`).join('')||'<span>Klikaj kafelki po kolei</span>'}</div><div class="row">${t[1].map((w,k)=>b.includes(k)?'':`<button data-i="${i}" data-in="${k}">${w}</button>`).join('')}<button class="go" id="tc${i}" data-i="${i}" data-c="1">Sprawdź</button>${st==='bad'?`<button id="ts${i}" data-i="${i}" data-s="1">Pokaż odpowiedź</button>`:''}</div><p class="msg">${st==='bad'?'Jeszcze nie. Sprawdź kolejność i formy.':st&&st!=='bad'?'Odpowiedź: '+cap(st):''}</p>`}</div>`}).join(''))}
+on('tiles',d=>{const i=+d.i,b=S.b[i]||(S.b[i]=[]);if(d.in){b.push(+d.in);if(S.bs[i]==='bad')S.bs[i]=''}else if(d.out){b.splice(+d.out,1);if(S.bs[i]==='bad')S.bs[i]=''}else if(d.s)S.bs[i]=TL[i][2][0];else if(b.length){if(TL[i][2].includes(b.map(k=>TL[i][1][k]).join(' ')))S.bs[i]='ok';else{S.berr++;S.bs[i]='bad'}}tiles()});
+
+const COM=[['Pracujący powinien być tylko wtorek i czwartek bo w poniedziałek trzeba odpocząć po weekendzie',1],['Się zgadzam. Jak będę miał taki czas pracy jak w Szwecji (…), to tak zrobię. Na razie ciągnę na półtora etatu',3],['Co za bzdurny artykul, szkoda miejsca w gazecie',0],['Robię tak do lat, choć nie wiedziałem, że to szwedzkie i ma swoja nazwę.',2]],ATT=['krytykuje bez żartów','żartuje i przesadza','popiera, bo zna to z życia','niby się zgadza, ale z goryczą'];
+function com(){put('com',COM.map((c,i)=>{const a=S.p[i],ok=a===c[1];return `<div class="item"><p style="font-size:19px">„${c[0]}”</p><div class="row">${ATT.map((t,k)=>`<button id="c${i}${k}" data-i="${i}" data-k="${k}" ${ok?'disabled':''} class="${a===k?ok?'ok':'bad':''}">${t}</button>`).join('')}</div>${a===undefined?'':`<p class="msg">${ok?'Dobrze!':'Nie do końca. Przeczytaj jeszcze raz na głos.'}</p>`}</div>`}).join(''))}
+on('com',d=>{S.p[d.i]=+d.k;if(+d.k!==COM[d.i][1])S.perr++;com()});
+
+const DET=[2,3].flatMap(r=>COM[r][0].split(' ').map((w,j)=>({r,j,w}))),FIX={'2-3':'artykuł,','3-2':'od','3-11':'swoją'};
+function det(m){const g=r=>`<div class="row" style="gap:4px;margin-bottom:14px">${DET.filter(x=>x.r===r).map(x=>{const k=r+'-'+x.j,f=S.d.includes(k);return `<button id="d${k}" data-k="${k}" ${f?'disabled class="ok"':''} style="padding:8px 9px">${f?`<s>${x.w}</s> ${FIX[k]}`:x.w}</button>`}).join('')}</div>`;put('det',g(2)+g(3));$('detmsg').textContent=S.d.length===3?'Masz wszystkie trzy błędy!':m||'Znalezione: '+S.d.length+' z 3.'}
+on('det',d=>{let m;if(FIX[d.k])S.d.push(d.k);else{S.derr++;m='To słowo jest w porządku. Znalezione: '+S.d.length+' z 3.'}det(m)});
+
+const NEU=[['bzdurny','bez sensu, niemądry'],['ciągnę na półtora etatu','pracuję na półtora etatu, z trudem'],['się zgadzam','zgadzam się']];
+const neu=()=>put('neu',NEU.map((n,i)=>`<button id="n${i}" data-i="${i}" class="${S.n[i]?'ok':''}">${n[0]}${S.n[i]?' → <b>'+n[1]+'</b>':''}</button>`).join(''));
+on('neu',d=>{S.n[d.i]=!S.n[d.i];neu()});
+
+const PLAN=['Kino, seans o 19:00. Bilety w środę są tańsze.','Nowa restauracja z sushi. Stolik jest już zarezerwowany.','Wieczorny spacer i oglądanie świątecznych witryn.','Ognisko ze znajomymi. Trzeba tylko przynieść kiełbaski.','Lodowisko. Nikt z Was nie umie jeździć.','Koncert Waszego ulubionego zespołu z liceum.'],WYM=['Masz górę prania i nic czystego na jutro.','Czekasz na ważnego maila od szefa.','Jest zimno, ciemno i już jesteś w piżamie.','Jutro wstajesz o piątej rano.','Twój kot źle się czuje. Chyba.','Do wypłaty zostało Ci dwadzieścia złotych.'],DYS=['Czy w Twoim kraju środa (lub inny dzień) ma specjalny charakter?','Czy „mała sobota” jest dla wszystkich, czy tylko dla ludzi z dobrą pracą i pieniędzmi?','Czy planowana przyjemność cieszy bardziej niż spontaniczna?','Co odkładasz na później, choć sprawia Ci przyjemność?'],USE=['warto','szkoda byłoby','nie odkładaj','byle do piątku','w natłoku obowiązków','muszę','oby','pozwolić sobie'];
+function role(){$('plan').textContent=PLAN[S.plan];$('wym').textContent=WYM[S.wym];$('dys').textContent=DYS[S.dys];put('used',USE.map((u,i)=>`<button id="u${i}" data-i="${i}" aria-pressed="${!!S.u[i]}">${u}</button>`).join(''))}
+const rnd=(a,k)=>{S[k]=(S[k]+1+Math.floor(Math.random()*(a.length-1)))%a.length;role();save()};
+$('planb').onclick=()=>rnd(PLAN,'plan');$('wymb').onclick=()=>rnd(WYM,'wym');$('dysb').onclick=()=>{S.dys=(S.dys+1)%DYS.length;role();save()};
+on('used',d=>{S.u[d.i]=!S.u[d.i];role()});
+
+const lines=()=>[`Pary: ${S.m.length} z 8, pomyłki: ${S.merr}`,`Brakujące słowa: ${S.gc?gok()+' z 6':'niesprawdzone'}`,`Prawda czy fałsz: ${TF.filter((q,i)=>S.tf[i]===q[1]).length} z 5`,`Zdania z kafelków: ${TL.filter((t,i)=>S.bs[i]==='ok').length} z 6, pomyłki: ${S.berr}`,`Postawy w komentarzach: ${COM.filter((c,i)=>S.p[i]===c[1]).length} z 4, pomyłki: ${S.perr}`,`Znalezione błędy: ${S.d.length} z 3, pomyłki: ${S.derr}`];
+function sum(){$('sum').innerHTML=lines().map(l=>`<li>${l}</li>`).join('')}
+const TXT=[['t-pn','Poniedziałek jest jak'],['t-sr','Środa jest jak'],['t-pt','Piątek jest jak'],['t-def','„Mała sobota” to chyba'],['t-b0','Po pierwsze'],['t-b1','Po drugie'],['t-b2','Po trzecie'],['t-musze','Muszę'],['t-chce','Chcę'],['t-oby','Oby w nowym roku'],['t-byle','Byle do'],['t-kom','Mój komentarz']];
+$('copy').onclick=async()=>{const s='Mała sobota: moje wyniki\n\n'+lines().join('\n')+'\n\n'+TXT.filter(([k])=>S.t[k]).map(([k,l])=>l+': '+S.t[k]).join('\n');try{await navigator.clipboard.writeText(s);$('copymsg').textContent='Skopiowane. Wklej wyniki w wiadomości do nauczyciela.'}catch(e){$('out').hidden=false;$('out').value=s;$('out').select();$('copymsg').textContent='Zaznacz i skopiuj tekst poniżej.'}};
+let arm=0;$('reset').onclick=e=>{if(!arm){arm=1;e.target.textContent='Na pewno? Kliknij jeszcze raz';setTimeout(()=>{arm=0;e.target.textContent='Zacznij od nowa'},4000);return}arm=0;e.target.textContent='Zacznij od nowa';S=fresh();save();all();$('copymsg').textContent='Wszystkie odpowiedzi zostały usunięte.'};
+
+document.addEventListener('input',e=>{if(e.target.id?.startsWith('t-')){S.t[e.target.id]=e.target.value;if(e.target.id.startsWith('t-g')&&S.gc){S.gc=0;gaps()}save();sum()}});
+function all(){document.querySelectorAll('[id^="t-"]').forEach(e=>e.value=S.t[e.id]||'');$('out').hidden=true;week();match();gaps();tf();ben();tiles();com();det();neu();role();sum()}
+const start=d=>{let o=d&&d.t?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(o&&o.t)S={...fresh(),...o};all()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);all();hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>
